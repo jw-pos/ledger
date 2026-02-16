@@ -229,8 +229,7 @@ class PrepareBuild(CommandLineApp):
         self.should_clean    = False
         self.configured      = False
         self.current_ver     = None
-        #self.current_flavor  = 'default'
-        self.current_flavor  = 'debug'
+        self.current_flavor  = 'default'
         self.products_dir    = None
         self.configure_args  = []
         self.CXXFLAGS        = []
@@ -802,13 +801,13 @@ class PrepareBuild(CommandLineApp):
 
     def setup_flavor_opt(self):
         self.configure_args.append('-DCMAKE_BUILD_TYPE=Release')
-        self.configure_args.append('-DNO_ASSERTS=1')
+        self.configure_args.append('-DDISABLE_ASSERTS=ON')
 
     def setup_flavor_gcov(self):
-        # NO_ASSERTS is set so that branch coverage ignores the never-taken
+        # DISABLE_ASSERTS is set so that branch coverage ignores the never-taken
         # else branch inside assert statements.
         self.configure_args.append('-DCMAKE_BUILD_TYPE=Debug')
-        self.configure_args.append('-DNO_ASSERTS=1')
+        self.configure_args.append('-DDISABLE_ASSERTS=ON')
         self.configure_args.append('-DCLANG_GCOV=1')
 
         self.CXXFLAGS.append('-fprofile-arcs')
@@ -1089,10 +1088,10 @@ class PrepareBuild(CommandLineApp):
 
         print("""
 Of the optional ARGS, the first is an optional build FLAVOR, with the default
-being 'debug':
+being 'default':
 
-  default           Regular autoconf settings
-  debug             Debugging and --verify support (default)
+  default           Release build (default)
+  debug             Debugging and --verify support
   opt               Full optimizations
   gcov              Coverage analysis
   gprof             Code profiling (for macOS, just use: 'shark -i ledger ...')
